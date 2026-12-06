@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>DC Generator Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span class="icon-bolt">ϟ</span></div>
+        <div><strong>GEN<span>MON</span></strong><small>POWER MONITORING</small></div>
+      </div>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#analytics"><span>⌁</span> Analitik</a>
+        <a class="nav-item" href="#history"><span>◷</span> Riwayat Data</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="device-mini">
+          <div class="device-icon">▣</div>
+          <div><b>ESP32 + INA219</b><small>DC Generator Unit</small></div>
+          <i class="online-dot" id="sideDot"></i>
+        </div>
+        <div class="sidebar-note">DC GENERATOR<br><b>Monitoring System</b><small>Web dashboard v1.0</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+          <div><div class="eyebrow">MONITORING SYSTEM / OVERVIEW</div><h1>DC Generator Monitoring</h1></div>
+        </div>
+        <div class="top-actions">
+          <div class="connection-pill" id="connectionPill"><i class="online-dot"></i><span id="connectionText">Mode Demo Aktif</span></div>
+          <button class="icon-button" id="themeToggle" title="Ganti tema">☼</button>
+          <div class="avatar">GM</div>
+        </div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div><h2>Dashboard Overview</h2><p>Pantau performa generator DC secara langsung.</p></div>
+        <div class="timestamp">PEMBARUAN TERAKHIR <b id="lastUpdate">-</b></div>
+      </section>
+
+      <section class="status-banner">
+        <div class="status-left"><div class="status-symbol">ϟ</div><div><span class="banner-label">STATUS GENERATOR</span><h3 id="generatorStatus">Sistem Beroperasi</h3><p id="statusDescription">Data simulasi sedang ditampilkan.</p></div></div>
+        <div class="status-right"><span>DEVICE ID</span><b>GEN-ESP32-01</b><span class="status-divider"></span><span>INTERVAL DATA</span><b id="intervalLabel">2 detik</b></div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card">
+          <div class="metric-head"><span>TEGANGAN</span><span class="metric-icon voltage">⌁</span></div>
+          <div class="metric-value"><strong id="voltageValue">0.00</strong><span>V</span></div>
+          <div class="metric-foot"><span class="metric-indicator" id="voltageTrend">● Stabil</span><span>Generator output</span></div>
+          <div class="sparkline"><svg viewBox="0 0 240 42" preserveAspectRatio="none"><path id="voltageSpark" d="M0 30 L20 28 L40 31 L60 20 L80 24 L100 16 L120 20 L140 12 L160 18 L180 10 L200 14 L220 7 L240 10"/></svg></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>ARUS</span><span class="metric-icon current">↗</span></div>
+          <div class="metric-value"><strong id="currentValue">0.000</strong><span>A</span></div>
+          <div class="metric-foot"><span class="metric-indicator" id="currentTrend">● Stabil</span><span>Load current</span></div>
+          <div class="sparkline"><svg viewBox="0 0 240 42" preserveAspectRatio="none"><path id="currentSpark" d="M0 31 L20 24 L40 29 L60 18 L80 22 L100 15 L120 20 L140 13 L160 18 L180 9 L200 15 L220 8 L240 11"/></svg></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>DAYA</span><span class="metric-icon power">ϟ</span></div>
+          <div class="metric-value"><strong id="powerValue">0.00</strong><span>W</span></div>
+          <div class="metric-foot"><span class="metric-indicator" id="powerTrend">● Stabil</span><span>Output power</span></div>
+          <div class="sparkline"><svg viewBox="0 0 240 42" preserveAspectRatio="none"><path id="powerSpark" d="M0 32 L20 27 L40 29 L60 22 L80 25 L100 17 L120 20 L140 14 L160 17 L180 10 L200 15 L220 7 L240 11"/></svg></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>ENERGI</span><span class="metric-icon energy">◉</span></div>
+          <div class="metric-value"><strong id="energyValue">0.000</strong><span>Wh</span></div>
+          <div class="metric-foot"><span class="metric-indicator neutral">● Akumulasi</span><span>Sejak dashboard aktif</span></div>
+          <div class="sparkline"><svg viewBox="0 0 240 42" preserveAspectRatio="none"><path d="M0 34 L20 32 L40 29 L60 27 L80 24 L100 21 L120 18 L140 15 L160 12 L180 10 L200 7 L220 5 L240 3"/></svg></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="analytics">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">PERFORMA GENERATOR</span><h3>Grafik Monitoring</h3></div>
+            <div class="chart-controls"><select id="chartMetric" aria-label="Pilih parameter"><option value="all">Semua Parameter</option><option value="voltage">Tegangan</option><option value="current">Arus</option><option value="power">Daya</option></select><select id="timeRange" aria-label="Rentang waktu"><option value="20">20 data terakhir</option><option value="50">50 data terakhir</option><option value="100">100 data terakhir</option></select></div>
+          </div>
+          <div class="chart-wrap"><canvas id="monitorChart"></canvas></div>
+          <div class="chart-legend"><span><i class="legend-dot blue"></i>Tegangan (V)</span><span><i class="legend-dot green"></i>Arus (A)</span><span><i class="legend-dot orange"></i>Daya (W)</span></div>
+        </article>
+        <article class="panel side-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">INFORMASI PERANGKAT</span><h3>Status Perangkat</h3></div><span class="live-tag"><i></i> LIVE</span></div>
+          <div class="device-illustration"><div class="device-ring"><div class="device-chip">ESP32</div></div><div class="device-line"></div><div class="sensor-chip">INA219</div></div>
+          <div class="device-info">
+            <div><span>Perangkat</span><b>ESP32 Dev Module</b></div>
+            <div><span>Sensor</span><b>INA219</b></div>
+            <div><span>Komunikasi</span><b id="communicationMode">Simulasi lokal</b></div>
+            <div><span>Status koneksi</span><b class="state-online" id="deviceState">Aktif</b></div>
+          </div>
+          <button class="outline-button" id="pauseButton">Jeda simulasi</button>
+        </article>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading"><div><span class="panel-kicker">DATA PENGUKURAN</span><h3>Riwayat Monitoring</h3></div><div class="history-actions"><span class="record-count" id="recordCount">0 data</span><button class="download-button" id="exportButton">↓ Ekspor CSV</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>WAKTU</th><th>TEGANGAN</th><th>ARUS</th><th>DAYA</th><th>STATUS</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty-row">Menunggu data pengukuran...</td></tr></tbody></table></div>
+      </section>
+      <footer><span>© 2026 DC Generator Monitoring System</span><span>ESP32 · INA219 · Web Dashboard</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
