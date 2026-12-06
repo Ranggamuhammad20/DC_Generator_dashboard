@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS dc_generator
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE dc_generator;
+
+CREATE TABLE IF NOT EXISTS generator_data (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  voltage DECIMAL(10,3) NOT NULL,
+  current_a DECIMAL(10,6) NOT NULL,
+  power_w DECIMAL(10,3) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX idx_created_at (created_at)
+) ENGINE=InnoDB;
